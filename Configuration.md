@@ -1,0 +1,1 @@
+Nexi has several configurable elements that you can adjust in `src/config/config.js`, as well as a few other components that you can define within the config directory. 
