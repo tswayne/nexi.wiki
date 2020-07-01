@@ -1,6 +1,6 @@
 Web requests are routed through routes.js to a controller action.  Nexi provides a simple interface do define controllers and actions that can be easily referenced in the routes file.  
 
-### Location & file name's
+### Location & file name
 Controllers should reside in the `src/app/controllers/` directory, or any subdirectory within it.  A controller's filename must kebab case (my-file-name.js) ending in `-controller.js`.  Example: `home-page-controller.js`
 
 ### Structure
