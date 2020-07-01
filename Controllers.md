@@ -20,7 +20,7 @@ class HomePageController extends BaseController {
 module.exports = HomePageController
 ```
 
-By inheriting from BaseController, your controller has access to the application context, and eventually some helpful control flow functions.
+By inheriting from BaseController, your controller has access to the application [context](https://github.com/tswayne/nexi/wiki/Context-&-Decorators), and eventually some helpful control flow functions.
 
 ### Requests & request params
 All controller actions will be passed an instance of the [express request](https://expressjs.com/en/api.html#req) object.  You can use this object to access any inbound request data such as url params (`req.params`), query string parameters (`req.query`), json/form request bodies (`req.body`), etc.
