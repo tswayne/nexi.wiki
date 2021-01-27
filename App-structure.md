@@ -11,8 +11,10 @@ Nexi has a semi opinionated structure.  Below you can see a high level view of t
     * **initializers/**     
   * **app/** - this is where the core mvc pieces are housed.
     * **controllers/** - nexi will look here for controller/actions specified in routes - [docs](https://github.com/tswayne/nexi/wiki/Controllers)
-    * **models**
-    * **views**
+    * **models/**
+    * **views/**
+      * **helpers/**
+      * **layout/**
   * **decorators/**
   * **middleware**
     * **app/**
