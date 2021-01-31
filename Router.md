@@ -29,6 +29,9 @@ As mentioned before, the router can route using any specific http method, or all
 * DELETE request - `router.delete`
 * Any http method - `router.any`
 
+### Route paths
+Nexi is built upon the express router, to learn about route parameters or advanced route strings using regex, check out the [express route paths](https://expressjs.com/en/guide/routing.html#route-paths) docs
+
 ### Route handlers
 Ultimately, the purpose of the router is to dispatch http requests to a [controller action](https://github.com/tswayne/nexi/wiki/Controllers) or a function "handler".  The router makes this very simple.
 
