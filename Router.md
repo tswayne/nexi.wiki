@@ -1,6 +1,6 @@
 Having an entire applications routes organized in one place helps navigate and manage the rest of the codebase much more easily.  The nexi router (by default located at `src/routes.js`) enables application routing, namespaces, and middleware in one place in a clean and organized fashion.  With a simple syntax, the router provides rich routing functionality without clutter. 
 
-*Contents*
+**Contents**
 * [Routing basics](https://github.com/tswayne/nexi/wiki/Router#basics)
 * [Namespaces](https://github.com/tswayne/nexi/wiki/Router#namespaces)
 * [Middleware](https://github.com/tswayne/nexi/wiki/Router#middleware)
@@ -32,14 +32,14 @@ As mentioned before, the router can route using any specific http method, or all
 ### Route handlers
 Ultimately, the purpose of the router is to dispatch http requests to a [controller action](https://github.com/tswayne/nexi/wiki/Controllers) or a function "handler".  The router makes this very simple.
 
-*Routing to a controller action*
+**Routing to a controller action**
 `router.get("/users", "userController#index")` will route to the User controller's (`src/controllers/user-controller.js`) "index" method.  
 
 The name of the controller in the route must be a camel-cased representation of the controllers filename - example, routing to `src/controllers/user-account-controller.js` would look like `"userAccountController#myAction"`. 
 
 To route to a controller in a nested directory, just include the path along with the controllers name - example, to route to `src/controllers/api/user-controller.js` just provide `"api/userController#myAction"`.
 
-*Routing to a handler*
+**Routing to a handler**
 To route to function, simply provide the function as the last parameter to the route method:
 ```
 const myCustomHandler = (req, res) => { res.send("Hello") }
