@@ -1,5 +1,10 @@
 Having an entire applications routes organized in one place helps navigate and manage the rest of the codebase much more easily.  The nexi router (by default located at `src/routes.js`) enables application routing, namespaces, and middleware in one place in a clean and organized fashion.  With a simple syntax, the router provides rich routing functionality without clutter. 
 
+*Contents*
+* [Routing basics](https://github.com/tswayne/nexi/wiki/Router#basics)
+* [Namespaces](https://github.com/tswayne/nexi/wiki/Router#namespaces)
+* [Middleware](https://github.com/tswayne/nexi/wiki/Router#middleware)
+
 # Basics
 
 ## The routes.js file
