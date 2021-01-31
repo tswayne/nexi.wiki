@@ -41,6 +41,9 @@ const myCustomHandler = (req, res) => { res.send("Hello") }
 router.get("/customRoute", myCustomHandler)
 ```
 
+### Route middleware
+See the [middleware section](https://github.com/tswayne/nexi/wiki/Router#middleware) below to learn how to add middleware to an individual route or a group of routes. 
+
 ## Namespaces
 The router provides a "namespace" method to easily group and define routes that contain the same prefix. The namespace method takes two arguments, 1) the segment to apply to all routes within the namespace, and 2) a function that is give a new router that is used to mount new routes to the namespace.  That sounds a little complicated, but it's quite simple in practice - example:
 
