@@ -20,4 +20,4 @@ Nexi has a semi opinionated structure.  Below you can see a high level view of t
     * **app/**
     * **pre-request/**
     * **post-request/**
-  * **routes.js**
+  * **routes.js** - the router is the backbone of this framework and provides a wide range of functionality for handling application routing & middleware in a simple & clean manner - [docs](https://github.com/tswayne/nexi/wiki/Router)
