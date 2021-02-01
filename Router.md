@@ -110,7 +110,7 @@ router.namespace("/api", "apiMiddleware", (apiRouter) => {
 ```
 
 **Miscellaneous middleware**
-The router also provides a middleware method (router.middleware) that can register middleware for more flexible groups of routes. 
+The router also provides a middleware method (`router.middleware`) that can register middleware for more flexible groups of routes. 
 
 At it's most basic usage `router.middleware` will apply to any route below it's definition:
 ```
