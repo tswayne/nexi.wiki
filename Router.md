@@ -82,4 +82,58 @@ router.namespace("/api", (apiRouter) => {
 ```
 
 ## Middleware
-Along with a simple interface, the router also provides an easy way to hook middleware into any route or group of routes.
+Along with a simple interface, the router also provides an easy way to hook middleware into any route or group of routes.  
+
+The router can register middleware with a string camel-cased representation of its name (application middleware), or by using middleware by it's name (string) or by directly providing a function: 
+
+```
+router.get("/", "homePageMiddleware", "homePageController#show")
+router.get("/users", (req, res, next) => { next() }, "usersController#show")
+```
+
+View the [middleware docs](https://github.com/tswayne/nexi/wiki/Middleware#application-middleware) to learn about middleware and how to define application middleware that the router can use.
+
+**Route specific middleware**
+One or many middelware can be passed to an indvidual route definition, in which that middleware will run in order before the handler is executed for that route only.
+
+```
+router.get("/", "homePageMiddleware", "anotherMiddlware", "homePageController#show")
+```
+
+**Namespace middleware**
+A namespace can be passed one or many middleware that it will apply in order to any route defined in that namespace:
+
+```
+router.namespace("/api", "apiMiddleware", (apiRouter) => {
+  apiRouter.get("/users", "api/userController#index")
+})
+```
+
+**Miscellaneous middleware**
+The router also provides a middleware method (router.middleware) that can register middleware for more flexible groups of routes. 
+
+At it's most basic usage `router.middleware` will apply to any route below it's definition:
+```
+router.get("/homepage", "homepageController#show") // This route will not run any application middleware
+
+router.middleware("requireLogin") // This applies to all routes below this line
+
+router.get("/secret", "secretsController#show")
+```
+
+You can also pass a path to `router.middleware`.  This will apply middleware to any route below its definition that matches the path. 
+```
+router.middleware("/api/*", "requireLogin") // This applies to all routes below this line that begin with "/api"
+
+router.get("/homepage", "homepageController#show") // This route will not run any application middleware
+router.get("/api/users", "usersController#show")
+```
+
+Lastly, you can define middleware blocks (similar to namespace blocks), that will only apply middleware to routes defined within the block.  Middleware blocks do not accept a path (use a namespace for this use-case). 
+
+```
+router.middleware("requireLogin", (requireLoginRouter) => {
+  router.get("/secret", "secretsController#show")
+})
+router.get("/homepage", "homepageController#show") // This route will not run any application middleware
+```
