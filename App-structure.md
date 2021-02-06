@@ -5,7 +5,7 @@ Nexi has a semi opinionated structure.  Below you can see a high level view of t
 * **src/** - everything else in your application will fall into this directory.  Having one top level "source code" directory makes it very easy to organize and find your application code without clutter or fragmentation.
   * **config/** - application and startup [configuration](https://github.com/tswayne/nexi/wiki/Configuration)
     * **config.js**
-    * **boot.js**  
+    * **boot.js**  - enables defining logic to run at [startup](https://github.com/tswayne/nexi/wiki/Boot)
     * **error-reporter.js**
     * **logger.js**
     * **initializers/**     
