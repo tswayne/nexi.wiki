@@ -1,4 +1,4 @@
-The boot file, optionally located at `./src/config/boot.js`, is a way to "bootstrap" your application before the server is started.  The file must export a method that takes the config & logger:
+The boot file, optionally located at `./src/config/boot.js`, is a way to "bootstrap" your application before the the application is setup & the server is started.  The file must export a method that takes the config & logger:
 
 ```
 // ./src/config/boot.js
