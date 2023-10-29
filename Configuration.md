@@ -35,8 +35,20 @@ The base Nexi config will use the `src/config/config.js` values for any applicat
 * **devLogger**: If set to true, the application will use [pino pretty](https://github.com/pinojs/pino-pretty) to format log messages.  Pino pretty is easier to read, but is not recommended for production usage.
 * **stage**: Stage is a convention for defining multiple environments, such as `local`, `dev`, `staging`, `production`, etc.  Nexi's usage of this convention is fairly light, however there is one behavior that this does affect. If this value is `development` Nexi will set the `displayError` flag to true, which returns the any throw execution messages in the error response when in api mode.  See [api mode](https://github.com/tswayne/nexi/wiki/Api-mode) for more information.
 * **apiMode**: Toggles Api Mode, see the docs on [Api Mode](https://github.com/tswayne/nexi/wiki/Api-mode) for more details.
-```
 
 ### Express
+Nexi uses express under the hood for it's core web framework capabilities.  Some express features are configurable through an expressSettings config:
+```javascript
+{
+  expressSettings: {
+    bodyParser: {}
+    trustProxy: null
+  }
+}
+```
 
+* **bodyParser**:  A config object that is passed directly to expresses [body parser](https://expressjs.com/en/resources/middleware/body-parser.html)
+* **trustProxy**: Passed to express's `trust proxy` [setting](https://expressjs.com/en/guide/behind-proxies.html).  This may be required if running your application behind a reverse proxy (such as nginx).
+ 
 ### Helmet
+Nexi wires [helmet](https://helmetjs.github.io/) up to applications by default to promote and provide secure practices out of the box.  Nexi passes `config.helmet` directly to the package, so any helmet configuration options/overrides be defined within that object. 
